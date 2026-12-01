@@ -4,7 +4,7 @@
 
 ::: info What you'll learn
 - Who the two audiences of the platform are
-- The two types of multi-tenant setup: single database and multiple databases
+- The three multi-tenant database architectures: single database, multiple databases, and hybrid
 - What a super admin controls and what a tenant controls
 - Where to go next for each task
 :::
@@ -18,14 +18,31 @@ The platform is run from two separate panels.
 
 <ImagePopup src="/images/introduction/multi-tenant.webp" alt="Multi-tenant SaaS platform overview" />
 
-## Two types of multi-tenant setup
+## Multi-tenant database architectures
 
-The module comes in two variants. Both give every tenant its own storefront, admin panel, and isolated store data — the difference is where that data is stored.
+This guide covers three SaaS database architectures. All three give every tenant its own storefront and admin panel, while differing in how store data is separated and managed.
 
-- **[Single Database](/getting-started/single-database)** — all tenants share one database and are separated by a tenant identifier. Cheapest and simplest to maintain, and a good fit for many smaller stores.
-- **[Multiple Databases](/getting-started/multi-database)** — each tenant gets its own dedicated database, created when the merchant registers. Strongest isolation, with per-tenant backups and independent scaling.
+- **[Single Database](/getting-started/single-database)** — all tenants share one database and are separated by a tenant identifier. A shared schema reduces database administration and can suit merchants with similar service requirements.
+- **[Multiple Databases](/getting-started/multi-database)** — each tenant gets its own dedicated database, created when the merchant registers. A separate store database provides a clearer boundary for individual database operations; provisioning, backups, and upgrades need to be managed across tenants.
+- **[Hybrid Architecture](/getting-started/hybrid-architecture)** — combines both models in one installation by letting each subscription plan choose between a **shared database** (row-level isolation by `company_id`) and a **dedicated database** per store, with live zero-downtime migration when a tenant upgrades to a dedicated tier.
 
-Everything else in this guide — panels, plans, tenants, and settings — works the same way in both variants.
+All three variants provide central platform administration and separate merchant experiences. Database provisioning, reporting internals, and maintenance differ; features and screens should be checked against the installed variant and version.
+
+## Comparing the three architectures
+
+| Consideration | Single database | Multiple databases | Hybrid (Shared + Dedicated) |
+| --- | --- | --- | --- |
+| Store data | Shared tables with tenant ownership rules | Separate operational database per store | Shared database for shared plans; separate database per store for dedicated plans |
+| Platform records | Stored within the shared database design | Central landlord database | Central landlord database |
+| New store setup | Initializes tenant records and store data | Provisions a database from a prepared template | Copies template rows into the shared database or clones the template into a dedicated database based on the plan |
+| Store isolation | Depends on tenant-scoped access throughout the application | Uses tenant database routing, plus boundaries for files, sessions, cache, and jobs | Query-builder `company_id` enforcement on the shared connection or dedicated DB routing, plus boundaries for files, sessions, cache, and jobs |
+| Plan upgrades across modes | Not applicable | Not applicable | Moves a shared tenant to a dedicated database without downtime via change-capture triggers |
+| Reporting | Can aggregate shared store tables | Uses selected reporting copies in the landlord | Uses selected reporting copies in the landlord across both shared and dedicated stores |
+| Individual recovery | Requires extracting related tenant records | Has a separate database restore boundary; files and platform records still need coordination | Built-in SQL/CSV store export and import with automatic pre-import backups, plus per-DB or per-`company_id` recovery |
+| Schema updates | Apply to the shared store schema | Apply across tenant databases and maintain the template | Apply to the shared database, dedicated tenant databases, and template |
+| Resource usage | Stores share database capacity | Databases may still share server capacity | Starter/shared plans share one database; dedicated plans can be isolated or placed separately |
+
+Choose based on the service you need to operate: merchant workloads, recovery expectations, data placement, tiered pricing strategy, and the team's ability to maintain the platform. No architecture guarantees a particular tenant capacity or response time on its own. The detailed pages explain the benefits and operating responsibilities of each model.
 
 ## What the super admin does
 

@@ -36,7 +36,7 @@ Click the **View** (eye) icon on a tenant row to open a read-only summary of tha
 
 <ImagePopup src="/images/tenant-management/super-tenant-view.png" alt="Tenant insights view" />
 
-From this screen you can also **Assign** a plan, **Cancel Plan**, or **Login As Tenant**.
+From this screen you can also **Assign** a plan, **Cancel Plan**, or **Login As Tenant**. In multi-database and [hybrid](/getting-started/hybrid-architecture) deployments, the tenant view and **Tenants → Tenant Databases** also provide **Database Placement** (to move a shared store to a dedicated database without downtime), **Export** (SQL or CSV), and **Import** (with an automatic pre-import backup).
 
 ### Signing in as a tenant
 
@@ -48,12 +48,15 @@ Click the **Edit** (pencil) icon to change a tenant's details — name, contact,
 
 <ImagePopup src="/images/tenant-management/super-edit-tenant.png" alt="Edit Tenant form" />
 
-## Deleting a tenant
+## Deleting and archiving a tenant
 
 To remove a tenant, use the **Delete** icon on the row and confirm.
 
+- In the **single-database** variant, deleting a tenant removes the store and its records.
+- In **multi-database** and **hybrid** deployments, deleting a tenant **archives** it under **Tenants → Archived Tenants** (closing store access, keeping its database and files, and pausing active Stripe/PayPal billing in hybrid mode). An archived tenant can be restored from **Archived Tenants**, or permanently deleted from **Tenants → Tenant Databases** by dropping its database and cancelling its subscription.
+
 ::: warning
-Deleting a tenant removes the store and its data, and it cannot be undone. Confirm you have the right tenant before you delete.
+Permanent deletion cannot be undone. Confirm you have the right tenant before deleting or dropping its database.
 :::
 
 ::: tip

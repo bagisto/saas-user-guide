@@ -68,6 +68,7 @@ export default defineConfig({
             items: [
               { text: "Single Database", link: "/getting-started/single-database" },
               { text: "Multiple Databases", link: "/getting-started/multi-database" },
+              { text: "Hybrid Architecture", link: "/getting-started/hybrid-architecture" },
             ],
           },
         ],

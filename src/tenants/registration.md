@@ -25,7 +25,7 @@ Open the platform address and go to the registration page. Registration runs in 
 <ImagePopup src="/images/registration/tenant-register-3.png" alt="Registration step 3 — personal details" />
 
 ::: info The store is set up for you
-Once registration finishes, the storefront and admin panel are created automatically. There is nothing to install — the tenant can sign in and begin adding products right away. See [Store & Admin Panel](/tenants/store-management).
+Once registration finishes, the storefront and admin panel are created automatically in the background (either in the shared database or in a dedicated database depending on the selected plan). In multi-database and hybrid setups, a live preparation screen tracks each provisioning step (*Waiting in the queue*, *Getting the store template ready*, *Preparing your database*, *Copying your store files*, *Setting up your store*, and *Opening your store*) with an elapsed timer and opens the store as soon as it is ready. See [Store & Admin Panel](/tenants/store-management).
 :::
 
 ## Signing in

@@ -35,6 +35,8 @@ Click **Create Plan** and fill in the form.
 
 Set the ceilings a tenant on this plan cannot exceed: **Allowed Products**, **Allowed Categories**, **Allowed Attributes**, **Allowed Attribute Families**, **Allowed Channels**, and **Allowed Orders**. Set **Premium Themes** to **Included** or **Not included** — this controls which [storefront themes](/tenants/storefront-themes) a tenant on the plan can use.
 
+In the [Hybrid Architecture](/getting-started/hybrid-architecture), also choose the plan's **Architecture** — **Shared database (row-level isolation)** or **Dedicated database per store** — to decide where stores subscribed to this plan are hosted.
+
 **Offers**
 
 Add an optional discount shown against the plan: **Status**, **Title**, **Type** (**Fixed** or **Percentage**), and **Discount**.
